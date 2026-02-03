@@ -1,0 +1,19 @@
+<div class="container" style="margin: 5%">
+  <h1>Usuario</h1>
+  <div>
+    <p><b>Identificación:&nbsp;</b>{{usuario_view?.identificacion}}</p>
+    <p><b>Apellidos:&nbsp;</b>{{usuario_view?.apellidos}}</p>
+    <p><b>Nombres:&nbsp;&nbsp;</b>{{usuario_view?.nombres}}</p>
+    <p><b>Nombres:&nbsp;</b>{{usuario_view?.nombres}}</p>
+    <p><b>Email:&nbsp;</b>{{usuario_view?.email}}</p>
+    <div class="row justify-content-center">
+      <div class="col-10 text-center">
+        <button mat-raised-button color="warn" (click)="closeDialog()" title="Cerrar Ventana">
+          <fa-icon [icon]="['fas', 'cancel']"></fa-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+

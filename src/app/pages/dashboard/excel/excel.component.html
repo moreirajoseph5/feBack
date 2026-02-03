@@ -1,0 +1,36 @@
+<div class="popup" style="margin: 0 auto; text-align: center;">
+  <div class="col-lg-12">
+    <mat-card class="cardWithShadow">
+      <mat-card-content class="p-24">
+        <div class="d-flex w-100 justify-content-between">
+          <mat-card-title>Seleccione rango de fecha</mat-card-title>
+        </div>
+      </mat-card-content>
+      <mat-card-content>
+        <mat-form-field>
+          <mat-label>Enter a date range</mat-label>
+          <mat-date-range-input [formGroup]="range" [rangePicker]="picker">
+            <input matStartDate formControlName="start" placeholder="Start date">
+            <input matEndDate formControlName="end" placeholder="End date">
+          </mat-date-range-input>
+          <mat-hint>MM/DD/YYYY – MM/DD/YYYY</mat-hint>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-date-range-picker #picker></mat-date-range-picker>
+        </mat-form-field>
+        <br>
+        <div class="button-container">
+          <button mat-raised-button color="primary" title="Descargar"(click)="descargar()">
+            <fa-icon [icon]="['fas', 'save']"></fa-icon>
+          </button>
+          <span class="button-space"></span> <!-- Espacio entre botones -->
+          <button mat-raised-button color="warn" (click)="closeDialog()" title="Cancelar">
+            <fa-icon [icon]="['fas', 'cancel']"></fa-icon>
+          </button>
+        </div>
+      </mat-card-content>
+
+    </mat-card>
+
+  </div>
+</div>
+

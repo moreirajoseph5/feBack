@@ -1,0 +1,58 @@
+<form class="new_user" [formGroup]="nuevoUsario" (ngSubmit)="saveUser()">
+  <h4>Nuevo Usuario</h4>
+  <div class="form-container">
+    <div class="input-wrapper">
+      <input type="text" id="identificacion" name="identificacion" formControlName="identificacion" maxlength="10"
+             appOnlyNumber required>
+      <label for="identificacion" class="placeholder">Identificación</label>
+    </div>
+    <div class="input-wrapper">
+      <input type="text" id="apellidos" name="apellidos" formControlName="apellidos" required>
+      <label for="apellidos" class="placeholder">Apellidos</label>
+    </div>
+    <div class="input-wrapper">
+      <input type="text" id="nombres" name="nombres" formControlName="nombres" required>
+      <label for="nombres" class="placeholder">Nombres</label>
+    </div>
+    <div class="input-wrapper">
+      <input type="email" id="email" name="email" formControlName="email" required>
+      <label for="email" class="placeholder">Email</label>
+    </div>
+    <div class="input-wrapper">
+      <input type="text" id="username" name="username" formControlName="username" required>
+      <label for="username" class="placeholder">Username</label>
+    </div>
+    <div class="input-wrapper">
+      <input type="password" id="password" name="password" formControlName="password" required>
+      <label for="password" class="placeholder">Password</label>
+    </div>
+    <div class="input-wrapper">
+      <select id="genero" name="genero" formControlName="sexo" required>
+        <option value="" disabled selected hidden>Seleccione</option>
+        <option value="MASCULINO">Masculino</option>
+        <option value="FEMENINO">Femenino</option>
+      </select>
+      <label for="genero" class="placeholder">Género</label>
+    </div>
+    <div class="input-wrapper">
+      <select id="rol" name="rol" formControlName="rolId" required>
+        <option value="" disabled selected hidden>Seleccione</option>
+        <option *ngFor="let rol of roles" [value]="rol.id">
+          {{ rol.nombre }}
+        </option>
+      </select>
+      <label for="rol" class="placeholder">Rol</label>
+    </div>
+
+
+    <div class="button-container">
+      <button mat-raised-button color="primary" title="Guardar">
+        <fa-icon [icon]="['fas', 'save']"></fa-icon>
+      </button>
+      <span class="button-space"></span> <!-- Espacio entre botones -->
+      <button mat-raised-button color="warn" (click)="closeDialog()" title="Cancelar">
+        <fa-icon [icon]="['fas', 'cancel']"></fa-icon>
+      </button>
+    </div>
+  </div>
+</form>

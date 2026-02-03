@@ -1,0 +1,20 @@
+
+  <h4>Nueva Contraseña</h4>
+  <div class="form-container">
+
+    <div class="input-wrapper">
+      <input type="password" id="newPassword" name="newPassword"  #newPasswordInput  autocomplete="new-password" required>
+      <label for="newPassword" class="placeholder">Nuevo Password</label>
+    </div>
+
+    <div class="button-container">
+      <button mat-raised-button color="primary" title="Guardar" (click)="actualizarPass()">
+        <fa-icon [icon]="['fas', 'save']"></fa-icon>
+      </button>
+      <span class="button-space"></span> <!-- Espacio entre botones -->
+      <button mat-raised-button color="warn" (click)="closeDialog()" title="Cancelar">
+        <fa-icon [icon]="['fas', 'cancel']"></fa-icon>
+      </button>
+    </div>
+  </div>
+

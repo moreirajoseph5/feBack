@@ -1,0 +1,6 @@
+{
+  "/api": {
+    "target": "https://sixstarlegal.com.ec:8085",
+    "secure": false
+  }
+}
