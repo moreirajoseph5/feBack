@@ -13,13 +13,7 @@ export function navItems(): NavItem[] {
   ];
 
   const rol = localStorage.getItem('rol');
-  if (rol === 'ROLE_ADMIN') {
-    items.push({
-      displayName: 'Process',
-      iconName: 'users',
-      route: '/process',
-    });
-  }
+
 
   return items;
 }

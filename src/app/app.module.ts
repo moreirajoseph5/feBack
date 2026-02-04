@@ -50,7 +50,7 @@ import {authInterceptor} from "./interceptors/auth-interceptor";
   exports: [TablerIconsModule],
   providers: [
     provideHttpClient(
-      withInterceptors([authInterceptor]) // ✅ AQUÍ
+      withInterceptors([authInterceptor])
     )
   ],
   bootstrap: [AppComponent],
