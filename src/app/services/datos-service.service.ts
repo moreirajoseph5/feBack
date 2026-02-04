@@ -12,34 +12,13 @@ export class DatosServiceService {
   constructor(private http: HttpClient) {
   }
 
-  //apiUrl = "https://localhost:8085/api";
-  apiUrl = "https://sixstarlegal.com.ec:8085/api";
-  //apiUrl = environment.apiUrl
-  apiUrl2 = this.apiUrl + "/download";
+  apiUrl = environment.apiUrl
 
-  getInversionista(page: number, pageSize: number, filtro = ''): Observable<InversionistaDto[]> {
-    const params = new HttpParams()
-      .set('page', page.toString())
-      .set('size', pageSize.toString())
-      .set('filtro', filtro)
-    return this.http.get<InversionistaDto[]>(`${this.apiUrl}/inversionistas`, {params});
+  uploadCsv(data: FormData) {
+    return this.http.post(`${this.apiUrl}/archivo`, data);
   }
 
-  downloadExcel(fileName: string, fInicia: string, fFin: string): Observable<Blob> {
-    const headers = new HttpHeaders({
-      'Content-Type': 'application/json',
-    });
-
-    const body = {
-      fileName,
-      inicio: fInicia,
-      fin: fFin
-    };
-
-    return this.http.post<Blob>(`${this.apiUrl2}`, body, {
-      headers: headers,
-      responseType: 'blob' as 'json'
-    });
+  processByDate(date: string) {
+    return this.http.post<number>(`${this.apiUrl}/validate?date=${date}`, {});
   }
-
 }

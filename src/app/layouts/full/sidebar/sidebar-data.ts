@@ -6,18 +6,18 @@ export function navItems(): NavItem[] {
       navCap: 'Home',
     },
     {
-      displayName: 'Dashboard',
+      displayName: 'Upload',
       iconName: 'layout-dashboard',
-      route: '/dashboard',
+      route: '/upload',
     },
   ];
 
   const rol = localStorage.getItem('rol');
   if (rol === 'ROLE_ADMIN') {
     items.push({
-      displayName: 'Usuarios',
+      displayName: 'Process',
       iconName: 'users',
-      route: '/ui-components/usuario',
+      route: '/process',
     });
   }
 

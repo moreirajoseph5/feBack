@@ -13,7 +13,7 @@ const routes: Routes = [
       { path: 'login', component: AppSideLoginComponent },
       {
         path: '',
-        redirectTo: '/dashboard',
+        redirectTo: '/upload',
         pathMatch: 'full',
       },
       {
@@ -21,13 +21,10 @@ const routes: Routes = [
         canActivate: [AuthGuard],
         children: [
           {
-            path: 'dashboard',
+            path: 'upload',
             loadChildren: () =>
               import('./pages/pages.module').then((m) => m.PagesModule),
           }
-          // Aquí tus rutas protegidas
-          // Ejemplo:
-          // { path: 'dashboard', component: DashboardComponent }
         ]
       },
       {

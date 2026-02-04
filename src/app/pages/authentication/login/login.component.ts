@@ -13,16 +13,19 @@ export class AppSideLoginComponent {
   constructor(private authService: AuthService, private router: Router) { }
 
   login() {
-    this.authService.login(this.username, this.password).subscribe(() => {
-      //alert(localStorage.getItem("username"));
-
-      this.router.navigate(['/']);
-    }, error => {
-      if (error.status === 401 || error.status === 403) {
-        this.errorMessage = 'Usuario o contraseña incorrectos';
-      } else {
-        this.errorMessage = 'Error en la autenticación: ' + error.error.message;
+    this.authService.login(this.username, this.password).subscribe({
+      next: (response) => {
+        localStorage.setItem('token', response.access_token);
+        this.router.navigate(['/']);
+      },
+      error: (error) => {
+        if (error.status === 401 || error.status === 403) {
+          this.errorMessage = 'Usuario o contraseña incorrectos';
+        } else {
+          this.errorMessage = 'Error en la autenticación';
+        }
       }
     });
   }
+
 }
